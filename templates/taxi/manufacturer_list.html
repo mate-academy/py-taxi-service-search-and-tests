@@ -7,8 +7,9 @@
       Create
     </a>
   </h1>
-  <form action="{% url 'taxi:driver-list' %}" method="get" class="form-inline">
-    <input type="text" name="username" class="form-control mr-2" placeholder="Search driver">
+  <form action="{% url 'taxi:manufacturer-list' %}" method="get" class="form-inline">
+    <input type="text" name="name" value="{{ request.GET.name|default:'' }}" class="form-control mr-2"
+           placeholder="Search by name">
     <button type="submit" class="btn btn-primary">Search</button>
   </form>
   {% if manufacturer_list %}

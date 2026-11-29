@@ -39,24 +39,33 @@ class TestSearchViews(TestCase):
 
     def test_manufacturer_search(self):
         self.client.force_login(self.user)
+        Manufacturer.objects.create(name="Ford")
         response = self.client.get(
             reverse("taxi:manufacturer-list"),
             {"name": "Toyo"},
         )
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Toyota")
+        self.assertNotContains(response, "Ford")
 
     def test_car_search_and_empty_query(self):
         self.client.force_login(self.user)
+        other_manufacturer = Manufacturer.objects.create(name="Ford")
+        Car.objects.create(
+            model="Focus",
+            manufacturer=other_manufacturer,
+        )
         response = self.client.get(
             reverse("taxi:car-list"),
             {"model": "Cor"},
         )
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Corolla")
+        self.assertNotContains(response, "Focus")
         response_empty = self.client.get(
             reverse("taxi:car-list"),
             {"model": ""},
         )
         self.assertEqual(response_empty.status_code, 200)
         self.assertContains(response_empty, "Corolla")
+        self.assertContains(response_empty, "Focus")

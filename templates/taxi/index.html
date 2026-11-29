@@ -1,9 +1,10 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <form method="get">
-    <input type="text" name="username" placeholder="Buscar motorista">
-    <button type="submit">Buscar</button>
+  <form action="{% url 'taxi:driver-list' %}" method="get" class="form-inline">
+    <input type="text" name="username" value="{{ request.GET.username|default:'' }}" class="form-control mr-2"
+           placeholder="Search by username">
+    <button type="submit" class="btn btn-primary">Search</button>
   </form>
 
   <h1>Taxi Service Home</h1>
