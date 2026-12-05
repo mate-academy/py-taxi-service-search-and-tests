@@ -29,7 +29,7 @@ class SearchTests(TestCase):
 
     def test_driver_search_matches_username(self):
         response = self.client.get(
-            reverse("taxi:driver-list"), {"username": "ICE"}
+            reverse("taxi:driver-list"), {"username": "LICE"}
         )
         self.assertEqual(response.status_code, 200)
         self.assertEqual(list(response.context["driver_list"]), [self.driver])
