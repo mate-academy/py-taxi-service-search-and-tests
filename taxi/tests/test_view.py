@@ -10,7 +10,7 @@ class SearchTests(TestCase):
     def setUpTestData(cls):
         users = get_user_model().objects
         cls.user = users.create_user(
-            username="tester", license_number="TST12345"
+            username="tester", license_number="ICE12345"
         )
         cls.driver = users.create_user(
             username="Alice", license_number="ALI12345"
@@ -29,7 +29,7 @@ class SearchTests(TestCase):
 
     def test_driver_search_matches_username(self):
         response = self.client.get(
-            reverse("taxi:driver-list"), {"username": "LIC"}
+            reverse("taxi:driver-list"), {"username": "ICE"}
         )
         self.assertEqual(response.status_code, 200)
         self.assertEqual(list(response.context["driver_list"]), [self.driver])
