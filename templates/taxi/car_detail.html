@@ -15,17 +15,15 @@
   <h1>
     Drivers
 
-    {% if car in user.cars.all %}
-      <a href="{% url 'taxi:toggle-car-assign' pk=car.id %}" class="btn btn-danger link-to-page">
-        Delete me from this car
-      </a>
-    {% else %}
-      <a href="{% url 'taxi:toggle-car-assign' pk=car.id %}" class="btn btn-success link-to-page">
-        Assign me from this car
-      </a>
-    {% endif %}
-
   </h1>
+  <form method="post" action="{% url 'taxi:toggle-car-assign' pk=car.pk %}">
+    {% csrf_token %}
+    {% if car in user.cars.all %}
+      <button class="btn btn-danger" type="submit">Delete me from this car</button>
+    {% else %}
+      <button class="btn btn-success" type="submit">Assign me to this car</button>
+    {% endif %}
+  </form>
   <hr>
   <ul>
     {% for driver in car.drivers.all %}
