@@ -50,6 +50,7 @@ class ModelsAndFormsTests(TestCase):
             data={"license_number": "12345ABC"},
         )
         self.assertFalse(form.is_valid())
+
         self.assertIn("license_number", form.errors)
 
 
