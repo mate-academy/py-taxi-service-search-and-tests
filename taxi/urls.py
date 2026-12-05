@@ -1,21 +1,21 @@
 from django.urls import path
 
 from .views import (
-    index,
-    CarListView,
-    CarDetailView,
     CarCreateView,
-    CarUpdateView,
     CarDeleteView,
-    DriverListView,
-    DriverDetailView,
+    CarDetailView,
+    CarListView,
+    CarUpdateView,
     DriverCreateView,
-    DriverLicenseUpdateView,
     DriverDeleteView,
-    ManufacturerListView,
+    DriverDetailView,
+    DriverLicenseUpdateView,
+    DriverListView,
     ManufacturerCreateView,
-    ManufacturerUpdateView,
     ManufacturerDeleteView,
+    ManufacturerListView,
+    ManufacturerUpdateView,
+    index,
     toggle_assign_to_car,
 )
 
@@ -55,11 +55,11 @@ urlpatterns = [
     path(
         "drivers/<int:pk>/", DriverDetailView.as_view(), name="driver-detail"
     ),
-    path("drivers/", DriverListView.as_view(), name="driver-list"),
     path(
-        "drivers/<int:pk>/", DriverDetailView.as_view(), name="driver-detail"
+        "drivers/create/",
+        DriverCreateView.as_view(),
+        name="driver-create",
     ),
-    path("drivers/create/", DriverCreateView.as_view(), name="driver-create"),
     path(
         "drivers/<int:pk>/update/",
         DriverLicenseUpdateView.as_view(),
