@@ -5,11 +5,33 @@ from django.core.exceptions import ValidationError
 
 from taxi.models import Car, Driver
 
+LICENSE_LENGTH = 8
+
+
+def validate_license_number(license_number: str) -> str:
+    if len(license_number) != LICENSE_LENGTH:
+        raise ValidationError(
+            f"License number should consist of {LICENSE_LENGTH} characters"
+        )
+
+    letters, digits = license_number[:3], license_number[3:]
+
+    if not (letters.isascii() and letters.isalpha() and letters.isupper()):
+        raise ValidationError(
+            "First 3 characters should be uppercase letters"
+        )
+
+    if not digits.isdigit():
+        raise ValidationError("Last 5 characters should be digits")
+
+    return license_number
+
 
 class CarForm(forms.ModelForm):
     drivers = forms.ModelMultipleChoiceField(
         queryset=get_user_model().objects.all(),
         widget=forms.CheckboxSelectMultiple,
+        required=False,
     )
 
     class Meta:
@@ -26,7 +48,7 @@ class DriverCreationForm(UserCreationForm):
             "last_name",
         )
 
-    def clean_license_number(self):  # this logic is optional, but possible
+    def clean_license_number(self) -> str:
         return validate_license_number(self.cleaned_data["license_number"])
 
 
@@ -35,18 +57,28 @@ class DriverLicenseUpdateForm(forms.ModelForm):
         model = Driver
         fields = ["license_number"]
 
-    def clean_license_number(self):
+    def clean_license_number(self) -> str:
         return validate_license_number(self.cleaned_data["license_number"])
 
 
-def validate_license_number(
-    license_number,
-):  # regex validation is also possible here
-    if len(license_number) != 8:
-        raise ValidationError("License number should consist of 8 characters")
-    elif not license_number[:3].isupper() or not license_number[:3].isalpha():
-        raise ValidationError("First 3 characters should be uppercase letters")
-    elif not license_number[3:].isdigit():
-        raise ValidationError("Last 5 characters should be digits")
+def search_field(placeholder: str) -> forms.CharField:
+    return forms.CharField(
+        max_length=255,
+        required=False,
+        label="",
+        widget=forms.TextInput(
+            attrs={"placeholder": placeholder, "class": "form-control"}
+        ),
+    )
 
-    return license_number
+
+class DriverSearchForm(forms.Form):
+    username = search_field("Search by username")
+
+
+class CarSearchForm(forms.Form):
+    model = search_field("Search by model")
+
+
+class ManufacturerSearchForm(forms.Form):
+    name = search_field("Search by name")
