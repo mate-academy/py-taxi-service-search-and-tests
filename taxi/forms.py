@@ -65,7 +65,7 @@ class ManufacturerSearchForm(forms.Form):
 
 
 class CarSearchForm(forms.Form):
-    name = forms.CharField(
+    model = forms.CharField(
         max_length=255,
         required=False,
         label="",
