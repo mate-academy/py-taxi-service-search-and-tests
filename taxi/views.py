@@ -1,12 +1,59 @@
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 from django.urls import reverse_lazy
+from django.utils.http import urlencode
 from django.views import generic
 from django.contrib.auth.mixins import LoginRequiredMixin
 
 from .models import Driver, Car, Manufacturer
-from .forms import DriverCreationForm, DriverLicenseUpdateForm, CarForm
+from .forms import (
+    CarForm,
+    CarSearchForm,
+    DriverCreationForm,
+    DriverLicenseUpdateForm,
+    DriverSearchForm,
+    ManufacturerSearchForm,
+)
+
+
+class SearchMixin:
+    """
+    Adds case-insensitive search to a ListView.
+
+    The query is read from the GET parameter named `search_field`
+    and matched against `search_field` of the model (icontains).
+    """
+
+    search_form_class = None
+    search_field = None
+
+    def get_search_value(self):
+        form = self.search_form_class(self.request.GET)
+        if form.is_valid():
+            return form.cleaned_data[self.search_field]
+        return ""
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        value = self.get_search_value()
+        if value:
+            queryset = queryset.filter(
+                **{f"{self.search_field}__icontains": value}
+            )
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        value = self.get_search_value()
+        context["search_form"] = self.search_form_class(
+            initial={self.search_field: value}
+        )
+        # keeps the search query in pagination links
+        context["query_string"] = (
+            urlencode({self.search_field: value}) if value else ""
+        )
+        return context
 
 
 @login_required
@@ -30,8 +77,12 @@ def index(request):
     return render(request, "taxi/index.html", context=context)
 
 
-class ManufacturerListView(LoginRequiredMixin, generic.ListView):
+class ManufacturerListView(
+    LoginRequiredMixin, SearchMixin, generic.ListView
+):
     model = Manufacturer
+    search_form_class = ManufacturerSearchForm
+    search_field = "name"
     context_object_name = "manufacturer_list"
     template_name = "taxi/manufacturer_list.html"
     paginate_by = 5
@@ -54,10 +105,14 @@ class ManufacturerDeleteView(LoginRequiredMixin, generic.DeleteView):
     success_url = reverse_lazy("taxi:manufacturer-list")
 
 
-class CarListView(LoginRequiredMixin, generic.ListView):
+class CarListView(LoginRequiredMixin, SearchMixin, generic.ListView):
     model = Car
     paginate_by = 5
-    queryset = Car.objects.select_related("manufacturer")
+    queryset = Car.objects.select_related("manufacturer").order_by(
+        "model", "id"
+    )
+    search_form_class = CarSearchForm
+    search_field = "model"
 
 
 class CarDetailView(LoginRequiredMixin, generic.DetailView):
@@ -81,9 +136,12 @@ class CarDeleteView(LoginRequiredMixin, generic.DeleteView):
     success_url = reverse_lazy("taxi:car-list")
 
 
-class DriverListView(LoginRequiredMixin, generic.ListView):
+class DriverListView(LoginRequiredMixin, SearchMixin, generic.ListView):
     model = Driver
     paginate_by = 5
+    queryset = Driver.objects.order_by("username")
+    search_form_class = DriverSearchForm
+    search_field = "username"
 
 
 class DriverDetailView(LoginRequiredMixin, generic.DetailView):
@@ -104,16 +162,15 @@ class DriverLicenseUpdateView(LoginRequiredMixin, generic.UpdateView):
 
 class DriverDeleteView(LoginRequiredMixin, generic.DeleteView):
     model = Driver
-    success_url = reverse_lazy("")
+    success_url = reverse_lazy("taxi:driver-list")
 
 
 @login_required
 def toggle_assign_to_car(request, pk):
-    driver = Driver.objects.get(id=request.user.id)
-    if (
-        Car.objects.get(id=pk) in driver.cars.all()
-    ):  # probably could check if car exists
-        driver.cars.remove(pk)
+    driver = request.user
+    car = get_object_or_404(Car, pk=pk)
+    if car in driver.cars.all():
+        driver.cars.remove(car)
     else:
-        driver.cars.add(pk)
+        driver.cars.add(car)
     return HttpResponseRedirect(reverse_lazy("taxi:car-detail", args=[pk]))
