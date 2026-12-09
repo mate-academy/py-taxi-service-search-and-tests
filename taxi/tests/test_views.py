@@ -166,3 +166,44 @@ class PrivateViewsTest(BaseTaxiTestCase):
             reverse("taxi:toggle-car-assign", kwargs={"pk": 9999})
         )
         self.assertEqual(response.status_code, 404)
+
+    def test_search_drivers_by_username(self) -> None:
+        other_driver = get_user_model().objects.create_user(
+            username="petro_rider",
+            password="StrongPassword123!",
+            license_number="DEF67890",
+        )
+        response = self.client.get(
+            reverse("taxi:driver-list"), {"username": "ivan"}
+        )
+        self.assertEqual(response.status_code, 200)
+        drivers = list(response.context["driver_list"])
+        self.assertIn(self.driver, drivers)
+        self.assertNotIn(other_driver, drivers)
+
+    def test_search_cars_by_model(self) -> None:
+        other_manufacturer = Manufacturer.objects.create(
+            name="Ford", country="USA"
+        )
+        other_car = Car.objects.create(
+            model="Focus", manufacturer=other_manufacturer
+        )
+        response = self.client.get(
+            reverse("taxi:car-list"), {"model": "Cam"}
+        )
+        self.assertEqual(response.status_code, 200)
+        cars = list(response.context["car_list"])
+        self.assertIn(self.car, cars)
+        self.assertNotIn(other_car, cars)
+
+    def test_search_manufacturers_by_name(self) -> None:
+        other_manufacturer = Manufacturer.objects.create(
+            name="Ford", country="USA"
+        )
+        response = self.client.get(
+            reverse("taxi:manufacturer-list"), {"name": "Toy"}
+        )
+        self.assertEqual(response.status_code, 200)
+        manufacturers = list(response.context["manufacturer_list"])
+        self.assertIn(self.manufacturer, manufacturers)
+        self.assertNotIn(other_manufacturer, manufacturers)
