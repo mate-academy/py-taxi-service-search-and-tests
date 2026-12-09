@@ -58,3 +58,22 @@ class SearchTests(TestCase):
 
         self.assertIn(driver2, response.context["driver_list"])
         self.assertNotIn(self.user, response.context["driver_list"])
+
+
+class CoreViewsTests(TestCase):
+    def setUp(self):
+        self.user = get_user_model().objects.create_user(
+            username="test_user",
+            password="password123",
+            license_number="TST12345",
+        )
+
+    def test_login_required(self):
+        response = self.client.get(CAR_LIST_URL)
+        self.assertEqual(response.status_code, 302)
+
+    def test_car_list_authenticated(self):
+        self.client.force_login(self.user)
+        response = self.client.get(CAR_LIST_URL)
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "taxi/car_list.html")
