@@ -1,8 +1,6 @@
 from django.contrib.auth import get_user_model
-from django.test import Client
 from django.urls import reverse
 
-from taxi.models import Driver
 from taxi.tests.base import BaseTest
 
 

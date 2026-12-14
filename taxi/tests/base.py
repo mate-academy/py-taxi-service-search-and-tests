@@ -17,7 +17,7 @@ class BaseTest(TestCase):
         ]
 
         self.driver_list: list = [
-            get_user_model().objects.create(
+            get_user_model().objects.create_user(
                 username=f"test{i}",
                 password=f"Tes{i}tinG_5",
                 first_name=f"First{i}",
