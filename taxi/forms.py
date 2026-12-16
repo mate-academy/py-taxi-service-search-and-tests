@@ -52,5 +52,15 @@ def validate_license_number(
     return license_number
 
 
+class CarSearchForm(forms.ModelForm):
+    cars = forms.ModelMultipleChoiceField(queryset=Car.objects.all(), widget=forms.CheckboxSelectMultiple, required=False)
+
+
+class DriverSearchForm(forms.ModelForm):
+    driver = forms.ModelMultipleChoiceField(
+        queryset=Driver.objects.all(),
+    )
+
+
 class ManufacturerSearchForm(forms.Form):
-    manufacturer = forms.ModelMultipleChoiceField(queryset=Manufacturer.objects.all())
+    manufacturer = forms.CharField(max_length=255)
