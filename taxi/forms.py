@@ -3,7 +3,7 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm
 from django.core.exceptions import ValidationError
 
-from taxi.models import Car, Driver
+from taxi.models import Car, Driver, Manufacturer
 
 
 class CarForm(forms.ModelForm):
@@ -50,3 +50,17 @@ def validate_license_number(
         raise ValidationError("Last 5 characters should be digits")
 
     return license_number
+
+
+class CarSearchForm(forms.ModelForm):
+    cars = forms.ModelMultipleChoiceField(queryset=Car.objects.all(), widget=forms.CheckboxSelectMultiple, required=False)
+
+
+class DriverSearchForm(forms.ModelForm):
+    driver = forms.ModelMultipleChoiceField(
+        queryset=Driver.objects.all(),
+    )
+
+
+class ManufacturerSearchForm(forms.Form):
+    manufacturer = forms.CharField(max_length=255)
