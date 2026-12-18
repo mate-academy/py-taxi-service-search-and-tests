@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-
+{% load crispy_forms_tags %}
 {% block content %}
     <h1>
       Driver List
@@ -7,7 +7,15 @@
         Create
       </a>
     </h1>
+    <form action="" method="get" class="form-inline my-2 my-lg-0">
+      {{ search_form|crispy }}
+      <input type="submit" value="🔎" placeholder="Search by car model" class="btn btn-outline-success my-2 my-sm-0">
+    </form>
 
+{#    <form class="form-inline my-2 my-lg-0" method="get" action="">#}
+{#      <input class="form-control mr-sm-2" type="search" placeholder="Search by username" name="username" aria-label="Search">#}
+{#      <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>#}
+{#    </form>#}
     {% if driver_list %}
     <table class="table">
       <tr>
