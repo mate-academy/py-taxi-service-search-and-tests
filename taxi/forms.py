@@ -65,4 +65,4 @@ class ManufacturerSearchForm(forms.Form):
         max_length=255,
         required=False,
         label="",
-        widget=forms.TextInput(attrs={"placeholder":"Search by name"}))
+        widget=forms.TextInput(attrs={"placeholder": "Search by name"}))
