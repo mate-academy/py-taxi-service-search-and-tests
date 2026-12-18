@@ -51,7 +51,8 @@ class PublicViewsTest(TestCase):
             200,
             msg="Driver list accessed")
 
-        res_manufacturer_list = self.client.get(reverse("taxi:car-list"))
+        res_manufacturer_list = self.client.get(reverse(
+            "taxi:manufacturer-list"))
         self.assertNotEqual(
             res_manufacturer_list.status_code,
             200,
