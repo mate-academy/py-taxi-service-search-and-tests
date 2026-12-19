@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load crispy_forms_filters %}
 
 {% block content %}
 <h1>
@@ -9,7 +10,7 @@
 </h1>
 
   <form method="get" action="" class="form-inline mb-2">
-    {% search_form|crispy %}
+    {{ search_form|crispy }}
     <input type="submit" value="🔍" class="btn btn-secondary ml-2">
   </form>
 
@@ -22,7 +23,7 @@
       <th>Last name</th>
       <th>License number</th>
     </tr>
-    {{ for driver in driver_list }}
+    {% for driver in driver_list %}
     <tr>
       <td>{{ driver.id }}</td>
       <td><a href="{{ driver.get_absolute_url }}">
