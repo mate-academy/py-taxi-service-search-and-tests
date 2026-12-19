@@ -22,7 +22,7 @@
       <th>Last name</th>
       <th>License number</th>
     </tr>
-    {% for driver in driver_list %}
+    {{ for driver in driver_list }}
     <tr>
       <td>{{ driver.id }}</td>
       <td><a href="{{ driver.get_absolute_url }}">
