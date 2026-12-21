@@ -115,4 +115,3 @@ class PrivateViewsAndSearchTests(TestCase):
         response = self.client.post(url)
         self.assertEqual(response.status_code, 302)
         self.assertNotIn(self.user, self.camry.drivers.all())
-

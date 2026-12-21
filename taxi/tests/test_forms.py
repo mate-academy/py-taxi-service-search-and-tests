@@ -35,4 +35,3 @@ class FormsTests(TestCase):
         form = DriverLicenseUpdateForm(data={"license_number": "ABC1234A"})
         self.assertFalse(form.is_valid())
         self.assertIn("license_number", form.errors)
-        

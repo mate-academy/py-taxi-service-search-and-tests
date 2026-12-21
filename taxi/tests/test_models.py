@@ -51,4 +51,3 @@ class ModelsTests(TestCase):
         self.assertEqual(driver.username, username)
         self.assertTrue(driver.check_password(password))
         self.assertEqual(driver.license_number, license_number)
-        
