@@ -13,7 +13,8 @@ class PublicViewsTests(TestCase):
     def test_login_required_for_list_views(self):
         for url in (MANUFACTURER_URL, CAR_URL, DRIVER_URL):
             response = self.client.get(url)
-            self.assertNotEqual(response.status_code, 200)
+            self.assertEqual(response.status_code, 302)
+            self.assertIn("/accounts/login/", response.url)
 
 
 class PrivateViewsAndSearchTests(TestCase):
