@@ -44,7 +44,8 @@ class DriverFormTests(TestCase):
                 form = DriverLicenseUpdateForm(
                     data={"license_number": license_number}
                 )
-                self.assertFormError(form, "license_number", error)
+                self.assertFalse(form.is_valid())
+                self.assertEqual(form.errors["license_number"], [error])
 
 
 class SearchFormTests(TestCase):
