@@ -8,12 +8,10 @@
       Create
     </a>
   </h1>
-
   <form action="" method="get" class="form-inline mb-3">
     {{ search_form|crispy }}
     <input class="btn btn-secondary ml-2" type="submit" value="Search">
   </form>
-
   {% if car_list %}
     <ul>
       {% for car in car_list %}
@@ -24,6 +22,10 @@
       {% endfor %}
     </ul>
   {% else %}
-    <p>There are no cars in taxi</p>
+    {% if request.GET.model %}
+      <p>No cars found matching your search.</p>
+    {% else %}
+      <p>There are no cars in taxi</p>
+    {% endif %}
   {% endif %}
 {% endblock %}
