@@ -3,7 +3,7 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm
 from django.core.exceptions import ValidationError
 
-from taxi.models import Car, Driver, Manufacturer
+from taxi.models import Car, Driver
 
 
 class CarForm(forms.ModelForm):
@@ -52,11 +52,11 @@ def validate_license_number(
     return license_number
 
 
-class CarSearchForm(forms.ModelForm):
+class CarSearchForm(forms.Form):
     cars = forms.CharField(max_length=255, required=False)
 
 
-class DriverSearchForm(forms.ModelForm):
+class DriverSearchForm(forms.Form):
     driver = forms.CharField(max_length=255, required=False)
 
 
