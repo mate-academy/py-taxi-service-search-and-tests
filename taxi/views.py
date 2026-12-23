@@ -30,6 +30,11 @@ def index(request):
     return render(request, "taxi/index.html", context=context)
 
 
+def search(request):
+    value = request.GET.get("query", "")
+    queryset.filter(field__icontains=value)
+
+
 class ManufacturerListView(LoginRequiredMixin, generic.ListView):
     model = Manufacturer
     context_object_name = "manufacturer_list"
