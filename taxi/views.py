@@ -38,8 +38,8 @@ class ManufacturerListView(LoginRequiredMixin, generic.ListView):
 
     def get_queryset(self):
         queryset = super().get_queryset()
-        value = self.request.GET.get("query", "")
-        return queryset.filter(**{"model__icontains": value})
+        value = self.request.GET.get("manufacturers", "")
+        return queryset.filter(**{"name__icontains": value})
 
 
 class ManufacturerCreateView(LoginRequiredMixin, generic.CreateView):
@@ -66,7 +66,7 @@ class CarListView(LoginRequiredMixin, generic.ListView):
 
     def get_queryset(self):
         queryset = super().get_queryset()
-        value = self.request.GET.get("query", "")
+        value = self.request.GET.get("cars", "")
         return queryset.filter(**{"model__icontains": value})
 
 
@@ -97,8 +97,8 @@ class DriverListView(LoginRequiredMixin, generic.ListView):
 
     def get_queryset(self):
         queryset = super().get_queryset()
-        value = self.request.GET.get("query", "")
-        return queryset.filter(**{"model__icontains": value})
+        value = self.request.GET.get("drivers", "")
+        return queryset.filter(**{"username__icontains": value})
 
 
 class DriverDetailView(LoginRequiredMixin, generic.DetailView):
