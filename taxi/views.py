@@ -38,7 +38,7 @@ class ManufacturerListView(LoginRequiredMixin, generic.ListView):
 
     def get_queryset(self):
         queryset = super().get_queryset()
-        value = self.request.GET.get("manufacturers", "")
+        value = self.request.GET.get("manufacturer", "")
         return queryset.filter(**{"name__icontains": value})
 
 
@@ -97,7 +97,7 @@ class DriverListView(LoginRequiredMixin, generic.ListView):
 
     def get_queryset(self):
         queryset = super().get_queryset()
-        value = self.request.GET.get("drivers", "")
+        value = self.request.GET.get("driver", "")
         return queryset.filter(**{"username__icontains": value})
 
 
