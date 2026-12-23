@@ -50,15 +50,3 @@ def validate_license_number(
         raise ValidationError("Last 5 characters should be digits")
 
     return license_number
-
-
-class CarSearchForm(forms.Form):
-    cars = forms.CharField(max_length=255, required=False)
-
-
-class DriverSearchForm(forms.Form):
-    driver = forms.CharField(max_length=255, required=False)
-
-
-class ManufacturerSearchForm(forms.Form):
-    manufacturer = forms.CharField(max_length=255, required=False)
