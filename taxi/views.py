@@ -30,16 +30,16 @@ def index(request):
     return render(request, "taxi/index.html", context=context)
 
 
-def search(request):
-    value = request.GET.get("query", "")
-    queryset.filter(field__icontains=value)
-
-
 class ManufacturerListView(LoginRequiredMixin, generic.ListView):
     model = Manufacturer
     context_object_name = "manufacturer_list"
     template_name = "taxi/manufacturer_list.html"
     paginate_by = 5
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        value = self.request.GET.get("query", "")
+        return queryset.filter(**{"model__icontains": value})
 
 
 class ManufacturerCreateView(LoginRequiredMixin, generic.CreateView):
@@ -63,6 +63,11 @@ class CarListView(LoginRequiredMixin, generic.ListView):
     model = Car
     paginate_by = 5
     queryset = Car.objects.select_related("manufacturer")
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        value = self.request.GET.get("query", "")
+        return queryset.filter(**{"model__icontains": value})
 
 
 class CarDetailView(LoginRequiredMixin, generic.DetailView):
@@ -89,6 +94,11 @@ class CarDeleteView(LoginRequiredMixin, generic.DeleteView):
 class DriverListView(LoginRequiredMixin, generic.ListView):
     model = Driver
     paginate_by = 5
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        value = self.request.GET.get("query", "")
+        return queryset.filter(**{"model__icontains": value})
 
 
 class DriverDetailView(LoginRequiredMixin, generic.DetailView):
