@@ -18,7 +18,6 @@ from .models import Car, Driver, Manufacturer
 
 @login_required
 def index(request):
-
     num_drivers = Driver.objects.count()
     num_cars = Car.objects.count()
     num_manufacturers = Manufacturer.objects.count()
@@ -44,10 +43,7 @@ class ManufacturerListView(LoginRequiredMixin, generic.ListView):
 
     def get_context_data(self, *, object_list=None, **kwargs):
         context = super().get_context_data(**kwargs)
-        name = self.request.GET.get("name", "")
-        context["search_form"] = ManufacturerSearchForm(
-            initial={"name": name}
-        )
+        context["search_form"] = ManufacturerSearchForm(self.request.GET)
         return context
 
     def get_queryset(self):
@@ -81,10 +77,7 @@ class CarListView(LoginRequiredMixin, generic.ListView):
 
     def get_context_data(self, *, object_list=None, **kwargs):
         context = super().get_context_data(**kwargs)
-        model = self.request.GET.get("model", "")
-        context["search_form"] = CarSearchForm(
-            initial={"model": model}
-        )
+        context["search_form"] = CarSearchForm(self.request.GET)
         return context
 
     def get_queryset(self):
@@ -122,10 +115,7 @@ class DriverListView(LoginRequiredMixin, generic.ListView):
 
     def get_context_data(self, *, object_list=None, **kwargs):
         context = super().get_context_data(**kwargs)
-        username = self.request.GET.get("username", "")
-        context["search_form"] = DriverSearchForm(
-            initial={"username": username}
-        )
+        context["search_form"] = DriverSearchForm(self.request.GET)
         return context
 
     def get_queryset(self):
