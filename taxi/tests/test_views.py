@@ -106,12 +106,10 @@ class PrivateViewsAndSearchTests(TestCase):
     def test_toggle_assign_to_car(self):
         url = reverse("taxi:toggle-car-assign", args=[self.camry.id])
 
-        # Призначаємо водія на авто
         response = self.client.post(url)
         self.assertEqual(response.status_code, 302)
         self.assertIn(self.user, self.camry.drivers.all())
 
-        # Відкріплюємо водія від авто
         response = self.client.post(url)
         self.assertEqual(response.status_code, 302)
         self.assertNotIn(self.user, self.camry.drivers.all())
