@@ -1,7 +1,11 @@
 from django.test import TestCase
 
-class CarSearchTest(TestCase):
-    license_number = "0"
+class ListViewTest(TestCase):
+    def setUp(self) -> None:
+        pass
 
-    def test_license_number(self):
+    def tearDown(self) -> None:
+        pass
+
+    def test_get_queryset(self):
         pass
