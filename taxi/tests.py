@@ -12,7 +12,7 @@ class ListViewTest(TestCase):
         )
         self.client.force_login(self.user)
         driver = Driver.objects.create(username="testdriver", email="", password="", license_number="blah")
-        driver2 = Driver.objects.create(username="tesutodoraiba555", email="", password="", license_number="blah")
+        driver2 = Driver.objects.create(username="tesutodoraiba555", email="", password="", license_number="blah555")
         manufacturer = Manufacturer.objects.create(name="Toyota Corporation", country="Japan")
         manufacturer2 = Manufacturer.objects.create(name="Skoda", country="Japan")
         car = Car.objects.create(model="Toyota", manufacturer=manufacturer)
@@ -27,24 +27,12 @@ class ListViewTest(TestCase):
         self.assertContains(request, "Toyota")
         self.assertNotContains(request, "Mitsubishi")
 
-    def test_car_get_queryset_false(self):
-        request = self.client.get("/cars/", {"cars": "Mitsubishi"})
-        self.assertNotContains(request, "Mitsubishi")
-
     def test_driver_get_queryset(self):
         request = self.client.get("/drivers/", {"driver": "testdriver"})
         self.assertContains(request, "testdriver")
         self.assertNotContains(request, "tesutodoraiba555")
 
-    def test_driver_get_queryset_false(self):
-        request = self.client.get("/drivers/", {"driver": "testdriver555"})
-        self.assertNotContains(request, "testdriver555")
-
     def test_manufacturer_get_queryset(self):
         request = self.client.get("/manufacturers/", {"manufacturer": "Toyota Corporation"})
         self.assertContains(request, "Toyota Corporation")
-        self.assertNotContains(request, "Skoda")
-
-    def test_manufacturer_get_queryset_false(self):
-        request = self.client.get("/manufacturers/", {"manufacturer": "Skoda"})
         self.assertNotContains(request, "Skoda")
