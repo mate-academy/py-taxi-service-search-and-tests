@@ -1,8 +1,11 @@
+
 {% extends "base.html" %}
 {% load crispy_forms_tags %}
 
 {% block content %}
   <h1>
+    Cars
+    <a href="{% url 'taxi:car-create' %}">
       Create
     </a>
   </h1>
