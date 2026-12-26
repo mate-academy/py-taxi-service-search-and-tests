@@ -43,7 +43,7 @@ class ListViewTest(TestCase):
         )
         car2.drivers.set([driver2])
 
-    def test_car_get_queryset(self):
+    def test_car_search(self):
         request = self.client.get("/cars/", {"cars": "Toyota"})
         self.assertContains(request, "Toyota")
         self.assertNotContains(request, "Mitsubishi")
@@ -51,7 +51,7 @@ class ListViewTest(TestCase):
         self.assertContains(empty_request, "Toyota")
         self.assertContains(empty_request, "Mitsubishi")
 
-    def test_driver_get_queryset(self):
+    def test_driver_search(self):
         request = self.client.get("/drivers/", {"driver": "testdriver"})
         self.assertContains(request, "testdriver")
         self.assertNotContains(request, "tesutodoraiba555")
@@ -59,7 +59,7 @@ class ListViewTest(TestCase):
         self.assertContains(empty_request, "testdriver")
         self.assertContains(empty_request, "tesutodoraiba555")
 
-    def test_manufacturer_get_queryset(self):
+    def test_manufacturer_search(self):
         request = self.client.get(
             "/manufacturers/",
             {"manufacturer": "Toyota Corporation"}
