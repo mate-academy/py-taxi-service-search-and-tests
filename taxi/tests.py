@@ -14,7 +14,8 @@ class ListViewTest(TestCase):
         pass
 
     def test_car_get_queryset(self):
-        pass
+        req = self.client.get("/cars/", {"subpage": "Toyota"})
+        print(f"Hey! {req.content.decode("utf-8")}")
 
     def test_driver_get_queryset(self):
         pass
