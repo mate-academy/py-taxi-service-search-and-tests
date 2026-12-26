@@ -1,4 +1,5 @@
 
+from django.db import IntegrityError, transaction
 from django.test import TestCase
 from taxi.models import Driver, Car, Manufacturer
 
@@ -64,11 +65,12 @@ class DriverModelTest(TestCase):
             username="driver1",
             license_number="ABC12345"
         )
-        with self.assertRaises(Exception):
-            Driver.objects.create(
-                username="driver2",
-                license_number="ABC12345"
-            )
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                Driver.objects.create(
+                    username="driver2",
+                    license_number="ABC12345"
+                )
 
     def test_driver_absolute_url(self):
         driver = Driver.objects.create(
@@ -90,8 +92,9 @@ class ManufacturerModelTest(TestCase):
 
     def test_name_unique(self):
         Manufacturer.objects.create(name="driver1", country="test_country1")
-        with self.assertRaises(Exception):
-            Manufacturer.objects.create(
-                name="driver1",
-                country="test_country2"
-            )
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                Manufacturer.objects.create(
+                    name="driver1",
+                    country="test_country2"
+                )
