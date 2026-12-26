@@ -1,3 +1,4 @@
+
 from django.test import TestCase
 from taxi.models import Driver, Car, Manufacturer
 
@@ -5,12 +6,12 @@ from taxi.models import Driver, Car, Manufacturer
 class CarModelTest(TestCase):
     def test_car_str(self):
         manufacturer = Manufacturer.objects.create(
-            name = "Toyota",
-            country = "Japan",
+            name="Toyota",
+            country="Japan",
         )
         car = Car.objects.create(
-            model = "Camry",
-            manufacturer = manufacturer
+            model="Camry",
+            manufacturer=manufacturer
         )
         self.assertEqual(str(car), car.model)
 
@@ -76,19 +77,21 @@ class DriverModelTest(TestCase):
         )
         self.assertEqual(driver.get_absolute_url(), f"/drivers/{driver.pk}/")
 
-    class ManufacturerModelTest(TestCase):
-        def test_manufacturer_str(self):
-            name = "Ford"
-            country = "Germany"
-            manufacturer = Manufacturer.objects.create(
-                name=name,
-                country=country
-            )
-            self.assertEqual(str(manufacturer), f"{name} {country}")
 
-        def test_name_unique(self):
-            Manufacturer.objects.create(name="driver1", country="test_country1")
-            with self.assertRaises(Exception):
-                Manufacturer.objects.create(
-                    name="driver1",
-                    country="test_country2")
+class ManufacturerModelTest(TestCase):
+    def test_manufacturer_str(self):
+        name = "Ford"
+        country = "Germany"
+        manufacturer = Manufacturer.objects.create(
+            name=name,
+            country=country
+        )
+        self.assertEqual(str(manufacturer), f"{name} {country}")
+
+    def test_name_unique(self):
+        Manufacturer.objects.create(name="driver1", country="test_country1")
+        with self.assertRaises(Exception):
+            Manufacturer.objects.create(
+                name="driver1",
+                country="test_country2"
+            )
