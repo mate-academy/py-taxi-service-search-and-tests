@@ -26,13 +26,22 @@ class ListViewTest(TestCase):
         request = self.client.get("/cars/", {"cars": "Toyota"})
         self.assertContains(request, "Toyota")
         self.assertNotContains(request, "Mitsubishi")
+        empty_request = self.client.get("/cars/", {"cars": ""})
+        self.assertContains(empty_request, "Toyota")
+        self.assertContains(empty_request, "Mitsubishi")
 
     def test_driver_get_queryset(self):
         request = self.client.get("/drivers/", {"driver": "testdriver"})
         self.assertContains(request, "testdriver")
         self.assertNotContains(request, "tesutodoraiba555")
+        empty_request = self.client.get("/drivers/", {"driver": ""})
+        self.assertContains(empty_request, "testdriver")
+        self.assertContains(empty_request, "tesutodoraiba555")
 
     def test_manufacturer_get_queryset(self):
         request = self.client.get("/manufacturers/", {"manufacturer": "Toyota Corporation"})
         self.assertContains(request, "Toyota Corporation")
         self.assertNotContains(request, "Skoda")
+        empty_request = self.client.get("/manufacturers/", {"manufacturer": ""})
+        self.assertContains(empty_request, "Toyota Corporation")
+        self.assertContains(empty_request, "Skoda")
