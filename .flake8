@@ -8,3 +8,6 @@ exclude =
     **migrations
     venv,
     node_modules
+per-file-ignores =
+    config/settings/dev.py: F403, F405
+    config/settings/prod.py: F403, F405

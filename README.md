@@ -33,3 +33,13 @@ INSTALLED APPS = [
    "crispy_forms",
 ]
 ```
+
+# Settings and environment
+
+1. Install the requirements: `pip install -r requirements.txt`
+2. Copy `.env.sample` to `.env` and set `SECRET_KEY`.
+3. Set `DJANGO_SETTINGS_MODULE` in `.env` to choose the settings:
+   - `config.settings.dev`: debug tools and local SQLite
+   - `config.settings.prod`: debug off, Postgres from `DATABASE_URL`, and hosts from `ALLOWED_HOSTS`
+
+Real environment variables take precedence over `.env`.

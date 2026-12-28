@@ -4,6 +4,7 @@ flake8-quotes
 flake8-variables-names
 pep8-naming
 django-debug-toolbar
+django-extensions
 django-crispy-forms
 crispy-bootstrap4
 dj-database-url
