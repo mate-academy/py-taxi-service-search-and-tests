@@ -134,7 +134,10 @@ class CarSearchTest(TestCase):
 
 class DriverSearchTest(TestCase):
     def setUp(self):
-        user = Driver.objects.create_user(username="artur", license_number="111")
+        user = Driver.objects.create_user(
+            username="artur",
+            license_number="111"
+        )
         Driver.objects.create_user(username="artur123", license_number="222")
         Driver.objects.create_user(username="pedro", license_number="333")
         Driver.objects.create_user(username="mario", license_number="444")
@@ -195,7 +198,12 @@ class LicenseNumberValidationTest(SimpleTestCase):
         self.assertEqual(validate_license_number("ABC12345"), "ABC12345")
 
     def test_invalid_license_number(self):
-        invalid_license_numbers = ["ABC1234", "abc12345", "A1C12345", "ABC12A45"]
+        invalid_license_numbers = [
+            "ABC1234",
+            "abc12345",
+            "A1C12345",
+            "ABC12A45"
+        ]
 
         for license_number in invalid_license_numbers:
             with self.subTest(license_number=license_number):
@@ -237,7 +245,7 @@ class DriverCreationFormTest(TestCase):
             "license_number": "ABC12345",
             "password1": "StrongPassword@123",
             "password2": "StrongPassword@123",
-            }
+        }
 
     def test_create_driver_with_valid_data(self):
         form = DriverCreationForm(self.data)
@@ -254,5 +262,3 @@ class DriverCreationFormTest(TestCase):
         self.assertFalse(form.is_valid(), form.errors)
         self.assertIn("license_number", form.errors)
         self.assertFalse(Driver.objects.filter(username="artur").exists())
-
-

@@ -1,7 +1,4 @@
-from multiprocessing import context
-
 from django.contrib.auth.decorators import login_required
-from django.db.models import QuerySet, query
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse_lazy
