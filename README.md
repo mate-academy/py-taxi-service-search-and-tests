@@ -43,3 +43,7 @@ INSTALLED APPS = [
    - `config.settings.prod`: debug off, Postgres from `DATABASE_URL`, and hosts from `ALLOWED_HOSTS`
 
 Real environment variables take precedence over `.env`.
+
+In production, WhiteNoise serves the static files. Run
+`python manage.py collectstatic --noinput` with `config.settings.prod` on every
+deploy, before starting the server. Without it, pages fail with a server error.

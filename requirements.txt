@@ -10,3 +10,4 @@ crispy-bootstrap4
 dj-database-url
 psycopg[binary]
 python-dotenv
+whitenoise
