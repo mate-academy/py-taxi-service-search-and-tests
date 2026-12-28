@@ -11,12 +11,18 @@ https://docs.djangoproject.com/en/4.0/ref/settings/
 """
 
 import os
+import sys
 from pathlib import Path
 
 import dj_database_url
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / "subdir".
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Variables already set in the environment take precedence over these files.
+load_dotenv(BASE_DIR / ".env.local")
+load_dotenv(BASE_DIR / ".env")
 
 
 # Quick-start development settings - unsuitable for production
@@ -96,7 +102,16 @@ DATABASES = {
 }
 
 if database_url := os.environ.get("DATABASE_URL"):
-    DATABASES["default"] = dj_database_url.parse(database_url)
+    # DATABASE_URL is pooled. Schema changes, including the test database
+    # setup, need the direct connection.
+    if sys.argv[1:2] in (["migrate"], ["test"]):
+        database_url = os.environ.get("DATABASE_URL_UNPOOLED", database_url)
+    DATABASES["default"] = dj_database_url.parse(
+        database_url,
+        conn_health_checks=True,
+        # Required behind Neon's pooler (PgBouncer in transaction mode).
+        disable_server_side_cursors=True,
+    )
 
 
 # Password validation

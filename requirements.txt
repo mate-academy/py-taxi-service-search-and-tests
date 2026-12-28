@@ -7,3 +7,5 @@ django-debug-toolbar
 django-crispy-forms
 crispy-bootstrap4
 dj-database-url
+psycopg[binary]
+python-dotenv
