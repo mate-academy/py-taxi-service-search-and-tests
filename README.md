@@ -40,6 +40,6 @@ INSTALLED APPS = [
 2. Copy `.env.sample` to `.env` and set `SECRET_KEY`.
 3. Set `DJANGO_SETTINGS_MODULE` in `.env` to choose the settings:
    - `config.settings.dev`: debug tools and local SQLite
-   - `config.settings.prod`: debug off, Postgres from `DATABASE_URL`, and hosts from `ALLOWED_HOSTS`
+   - `config.settings.prod`: debug off and Postgres from `DATABASE_URL`
 
 Real environment variables take precedence over `.env`.
