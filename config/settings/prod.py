@@ -1,9 +1,6 @@
 """Production settings: debug off and Neon Postgres."""
 
 import os
-import sys
-
-import dj_database_url
 
 from .base import *
 
@@ -38,13 +35,6 @@ if not DEBUG:
     }
 
 SECRET_KEY = os.environ["SECRET_KEY"]
-
-database_url = os.environ["DATABASE_URL"]
-
-# DATABASE_URL is pooled. Schema changes, including the test database
-# setup, need the direct connection.
-if sys.argv[1:2] in (["migrate"], ["test"]):
-    database_url = os.environ.get("DATABASE_URL_UNPOOLED", database_url)
 
 DATABASES = {
     "default": {
