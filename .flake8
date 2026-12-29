@@ -6,4 +6,8 @@ max-complexity = 18
 select = B,C,E,F,W,T4,B9,Q0,N8,VNE
 exclude =
     **migrations
-    venv
+    venv,
+    node_modules
+per-file-ignores =
+    config/settings/dev.py: F403, F405
+    config/settings/prod.py: F403, F405

@@ -3,12 +3,15 @@ name: Test
 on:
   pull_request:
     branches:
-      - "master"
+      - "prod"
 
 jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      SECRET_KEY: ci-only-not-a-real-secret
 
     steps:
       - name: Checkout repo
