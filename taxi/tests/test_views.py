@@ -34,7 +34,7 @@ class PrivateManufacturerTest(TestCase):
             list(res.context["manufacturer_list"]),
             list(manufacturers),
         )
-        self.assertTemplateUsed("taxi/manufacturer_list.html")
+        self.assertTemplateUsed(res, "taxi/manufacturer_list.html")
 
 
 class PrivateDriverTest(TestCase):
