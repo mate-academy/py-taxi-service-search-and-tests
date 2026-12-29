@@ -37,6 +37,8 @@ if not DEBUG:
         },
     }
 
+SECRET_KEY = os.environ["SECRET_KEY"]
+
 database_url = os.environ["DATABASE_URL"]
 
 # DATABASE_URL is pooled. Schema changes, including the test database
@@ -45,10 +47,15 @@ if sys.argv[1:2] in (["migrate"], ["test"]):
     database_url = os.environ.get("DATABASE_URL_UNPOOLED", database_url)
 
 DATABASES = {
-    "default": dj_database_url.parse(
-        database_url,
-        conn_health_checks=True,
-        # Required behind Neon's pooler (PgBouncer in transaction mode).
-        disable_server_side_cursors=True,
-    )
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": os.environ["POSTGRES_DB"],
+        "USER": os.environ["POSTGRES_USER"],
+        "PASSWORD": os.environ["POSTGRES_PASSWORD"],
+        "HOST": os.environ["POSTGRES_HOST"],
+        "PORT": os.environ["POSTGRES_DB_PORT"],
+        "OPTIONS": {
+            "sslmode": "require",
+        },
+    }
 }
