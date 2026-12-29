@@ -9,6 +9,7 @@ django-extensions==4.1
 flake8==7.5.0
 flake8-quotes==3.4.0
 flake8-variables-names==0.0.6
+gunicorn==27.0.1
 mccabe==0.7.0
 pep8-naming==0.15.1
 psycopg==3.3.11
