@@ -16,6 +16,27 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
+# WhiteNoise serves STATIC_ROOT. It has to come right after SecurityMiddleware.
+MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
+
+STATIC_URL = "/static/"
+
+if not DEBUG:
+    STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
+
+    # Creates gzip and Brotli copies and adds a content hash to file names.
+    # Needs collectstatic to be run with these settings on every deploy.
+    STORAGES = {
+        "default": {
+            "BACKEND": "django.core.files.storage.FileSystemStorage",
+        },
+        "staticfiles": {
+            "BACKEND": (
+                "whitenoise.storage.CompressedManifestStaticFilesStorage"
+            ),
+        },
+    }
+
 database_url = os.environ["DATABASE_URL"]
 
 # DATABASE_URL is pooled. Schema changes, including the test database
